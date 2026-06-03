@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Free Freelance Rate Calculator — What You Should Actually Charge Per Hour</title>
+<meta name="description" content="Free freelance hourly rate calculator. Enter your income goal, billable hours, expenses, and taxes — see the rate you must charge to actually hit it. Most freelancers undercharge by 40%." />
+<meta property="og:title" content="Freelance Rate Calculator — Stop Undercharging" />
+<meta property="og:description" content="The real hourly rate you need to hit your income goal. Free, instant." />
+<meta property="og:type" content="website" />
+<style>
+  :root{--ink:#15241f;--brand:#0E7C66;--brand2:#0B5E4E;--accent:#13A589;--light:#D7F0E9;--bad:#C0392B;--bg:#F2F8F6}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+  header{background:var(--brand2);color:#fff;padding:46px 0 40px;text-align:center}
+  header h1{font-size:32px;font-weight:800;margin-bottom:10px}
+  header p{color:#BFEADF;font-size:17px;max-width:660px;margin:0 auto}
+  .app{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:-26px auto 30px;background:#fff;border-radius:14px;box-shadow:0 8px 30px rgba(14,124,102,.14);padding:26px}
+  @media(max-width:760px){.app{grid-template-columns:1fr}header h1{font-size:25px}}
+  h2{color:var(--brand2);font-size:15px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:14px;border-bottom:2px solid var(--light);padding-bottom:8px}
+  .field{margin-bottom:13px}
+  .field label{display:block;font-size:13px;color:#557;margin-bottom:4px}
+  .field input{width:100%;padding:10px 12px;border:1px solid #cfe3dc;border-radius:8px;font-size:15px}
+  .field input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(19,165,137,.15)}
+  .results{background:var(--bg);border-radius:10px;padding:18px}
+  .metric{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #d9e9e3}
+  .metric:last-child{border:0}
+  .metric .lbl{font-size:14px;color:#445}
+  .metric .val{font-size:20px;font-weight:800}
+  .hero-metric{background:var(--brand);color:#fff;border-radius:10px;padding:16px;text-align:center;margin-bottom:14px}
+  .hero-metric .val{font-size:36px;font-weight:800}
+  .hero-metric .lbl{font-size:13px;color:#BFEADF;text-transform:uppercase;letter-spacing:1px}
+  .insight{background:#FFF4E5;border:1px solid #F5C277;border-radius:8px;padding:12px;font-size:13.5px;color:#7a5320;margin-top:14px}
+  .cta{background:linear-gradient(135deg,#13A589,#0B5E4E);color:#fff;border-radius:14px;padding:30px;text-align:center;margin:8px 0 22px}
+  .cta h3{font-size:23px;margin-bottom:8px}
+  .cta p{color:#dbf2ea;margin-bottom:18px;max-width:600px;margin-left:auto;margin-right:auto}
+  .btnrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;background:#fff;color:var(--brand2);font-weight:800;font-size:16px;padding:14px 26px;border-radius:10px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.alt{background:#0a3f34;color:#fff;border:1px solid rgba(255,255,255,.25)}
+  .other{text-align:center;font-size:13px;color:#6a7c76;margin:6px 0 30px}
+  .other a{color:var(--brand2);font-weight:600}
+  footer{text-align:center;color:#8a9a94;font-size:12px;padding:20px 18px 50px}
+  .note{font-size:12px;color:#8a9a94;text-align:center;margin-top:6px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Freelance Rate Calculator</h1>
+    <p>Most freelancers pick a number out of thin air — and undercharge by 30–50%. Enter your real goals and see the rate you actually need.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="app">
+    <div>
+      <h2>Your Goals</h2>
+      <div class="field"><label>Target Take-Home Income / year ($)</label><input id="income" type="number" value="90000"></div>
+      <div class="field"><label>Billable Hours / week</label><input id="hours" type="number" value="25"></div>
+      <div class="field"><label>Working Weeks / year (after vacation)</label><input id="weeks" type="number" value="46"></div>
+      <div class="field"><label>Business Expenses / year ($)</label><input id="exp" type="number" value="6000"></div>
+      <div class="field"><label>Tax Rate (%)</label><input id="tax" type="number" value="25"></div>
+      <div class="field"><label>Profit Buffer (%)</label><input id="profit" type="number" value="10"></div>
+      <p class="note">Billable hours ≠ working hours. Only ~50–60% of your week is billable — sales, admin & breaks eat the rest.</p>
+    </div>
+    <div>
+      <h2>What You Must Charge</h2>
+      <div class="results">
+        <div class="hero-metric"><div class="val" id="hr">$0</div><div class="lbl">Minimum Hourly Rate</div></div>
+        <div class="metric"><span class="lbl">Day Rate (8h)</span><span class="val" id="day">$0</span></div>
+        <div class="metric"><span class="lbl">Suggested Project Minimum</span><span class="val" id="proj">$0</span></div>
+        <div class="metric"><span class="lbl">Revenue You Must Bill / year</span><span class="val" id="rev">$0</span></div>
+        <div class="metric"><span class="lbl">Total Billable Hours / year</span><span class="val" id="bh">0</span></div>
+        <div class="insight" id="insight"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <h3>You know your number. Now go get clients who'll pay it.</h3>
+    <p>Knowing your rate is step one. Step two is winning the work — without sounding desperate or racing to the bottom. These are the exact templates that book clients at premium rates:</p>
+    <div class="btnrow">
+      <a class="btn" href="https://nomadhorizon0.gumroad.com/l/ahjiba" target="_blank" rel="noopener">50 Cold Outreach Templates — $17</a>
+      <a class="btn alt" href="https://nomadhorizon0.gumroad.com/l/skfpn" target="_blank" rel="noopener">25 Winning Proposal Templates — $19</a>
+    </div>
+    <p class="note" style="color:#cdeee4;margin-top:14px">Instant download · Used to land clients at the rates above.</p>
+  </div>
+  <div class="other">Investing instead? Try the free <a href="https://azreus1991.github.io/rental-property-calculator/" target="_blank" rel="noopener">Rental Property Calculator →</a></div>
+</div>
+
+<footer>Free tool for planning purposes. Tax rates are estimates — confirm with a professional.</footer>
+
+<script>
+function num(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)?0:v}
+function money(x){return '$'+Math.round(x).toLocaleString()}
+function calc(){
+  var income=num('income'),hours=num('hours'),weeks=num('weeks'),exp=num('exp'),tax=num('tax')/100,profit=num('profit')/100;
+  var bh=hours*weeks;
+  // gross revenue needed: (take-home)/(1-tax) covers taxes; + expenses; + profit buffer
+  var preTax = tax<1 ? income/(1-tax) : income;
+  var revenue = (preTax + exp) * (1+profit);
+  var hr = bh>0 ? revenue/bh : 0;
+  document.getElementById('hr').textContent = money(hr)+'/hr';
+  document.getElementById('day').textContent = money(hr*8);
+  document.getElementById('proj').textContent = money(hr*20); // ~half-week min project
+  document.getElementById('rev').textContent = money(revenue);
+  document.getElementById('bh').textContent = Math.round(bh).toLocaleString();
+  var msg='';
+  if(hr>0){
+    var naive = income/(40*52); // what people wrongly assume (salary / 2080)
+    var under = naive>0 ? Math.round((1-naive/hr)*100) : 0;
+    msg = "If you'd set your rate the common way (income ÷ 2,080 hrs = "+money(naive)+"/hr), you'd be undercharging by about <b>"+under+"%</b> — taxes, downtime, and expenses would quietly eat your income.";
+  }
+  document.getElementById('insight').innerHTML = msg;
+}
+['income','hours','weeks','exp','tax','profit'].forEach(function(id){document.getElementById(id).addEventListener('input',calc)});
+calc();
+</script>
+</body>
+</html>
